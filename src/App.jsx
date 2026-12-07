@@ -6,7 +6,7 @@ import TaskList from "./TaskList";
 
 function tasksReducer(state, action) {
   switch (action.type) {
-    case "added":
+    case "add":
       return {
         tasks: [
           ...state.tasks,
@@ -15,7 +15,7 @@ function tasksReducer(state, action) {
         history: [...state.history, state.tasks],
         redoHistory: [],
       };
-    case "updated":
+    case "update":
       return {
         tasks: state.tasks.map((task) =>
           task.id === action.task.id ? action.task : task,
@@ -23,7 +23,7 @@ function tasksReducer(state, action) {
         history: [...state.history, state.tasks],
         redoHistory: [],
       };
-    case "deleted":
+    case "delete":
       return {
         tasks: state.tasks.filter((task) => task.id !== action.task.id),
         history: [...state.history, state.tasks],
@@ -62,7 +62,7 @@ function App() {
     if (title.trim() === "") return;
 
     dispatch({
-      type: "added",
+      type: "add",
       id: crypto.randomUUID(),
       title,
     });
@@ -72,14 +72,14 @@ function App() {
     if (updatedTask.title.trim() === "") return;
 
     dispatch({
-      type: "updated",
+      type: "update",
       task: updatedTask,
     });
   }
 
   function handleDeleteTask(targetTask) {
     dispatch({
-      type: "deleted",
+      type: "delete",
       task: targetTask,
     });
   }
